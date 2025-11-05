@@ -153,7 +153,9 @@ const Profile = () => {
           researchInterests: profileData.researchInterests,
           orcid: profileData.orcid,
           onboardingComplete: true
-        }
+        },
+        firstName: profileData.firstName,
+        lastName: profileData.lastName,
       });
 
       // Save to localStorage
@@ -181,8 +183,12 @@ const Profile = () => {
         lastName: profileData.lastName,
         role: profileData.role,
         institution: profileData.institution,
+        department: profileData.department,
         imageUrl: clerkUser.imageUrl
       }));
+
+      // Dispatch custom event to notify other components
+      window.dispatchEvent(new Event('userProfileUpdated'));
 
       toast({
         title: 'Profile Updated',
@@ -190,6 +196,11 @@ const Profile = () => {
       });
 
       setIsEditing(false);
+      
+      // Force reload profile data to reflect changes immediately
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     } catch (error) {
       console.error('Error saving profile:', error);
       toast({

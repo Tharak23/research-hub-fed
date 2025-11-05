@@ -18,7 +18,7 @@ A modern, responsive frontend application for academic research collaboration bu
 - Clerk account (free tier available at [clerk.com](https://clerk.com))
 - Backend API running (see backend README)
 
-## 🛠️ Install
+## 🛠️ Installation
 
 ### 1. Install Dependencies
 
@@ -124,7 +124,7 @@ academic-flow-kit/
 └── vite.config.ts
 ```
 
-## 🔐 Authentication 
+## 🔐 Authentication Flow
 
 ### How Clerk Integration Works
 
